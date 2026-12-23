@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سمانا</title>
+  <style>
+    :root {
+      --gold: #f4be50;
+      --gold-soft: #ffe29a;
+      --bg-top: #0b0718;
+      --bg-mid: #231243;
+      --bg-bottom: #5b2653;
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #fff7ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bottom) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 420px;
+      min-height: 76vh;
+      border-radius: 28px;
+      background: rgba(12, 7, 26, 0.55);
+      border: 1px solid rgba(244, 190, 80, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .moon {
+      font-size: 4.2rem;
+      filter: drop-shadow(0 0 18px rgba(244, 190, 80, 0.65));
+      margin: 6px 0;
+    }
+
+    input {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(244, 190, 80, 0.4);
+      background: #fff9f0;
+      color: #1c1226;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+    }
+
+    button {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 16px;
+      background: var(--gold);
+      color: #1c1226;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .error {
+      color: #ff9aa2;
+      font-size: 0.92rem;
+      min-height: 22px;
+    }
+
+    .counter {
+      color: var(--gold-soft);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .sky-box {
+      position: relative;
+      width: 310px;
+      height: 270px;
+      margin: 6px auto;
+    }
+
+    .heart-fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .heart-fill.show {
+      opacity: 1;
+    }
+
+    .star-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent !important;
+      padding: 4px !important;
+      font-size: 2rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.28);
+      text-shadow: none;
+      transition: transform 0.25s ease, color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .star-btn.lit {
+      color: var(--gold);
+      text-shadow: 0 0 16px rgba(244, 190, 80, 0.95);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .message {
+      min-height: 76px;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--text);
+      padding: 0 8px;
+    }
+
+    .question-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .choices {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .choices button {
+      flex: 1;
+      max-width: 145px;
+    }
+
+    .final-msg {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- شاشة الباسورد -->
+  <section id="lockScreen" class="screen">
+    <h1>في سما معمولة<br />لينا إحنا الاتنين</h1>
+    <div class="moon">🌙</div>
+    <input id="passwordInput" type="password" placeholder="الباسورد" autocomplete="off" />
+    <button id="unlockBtn" type="button">افتح السما</button>
+    <div id="errorText" class="error"></div>
+  </section>
+
+  <!-- شاشة النجوم -->
+  <section id="skyScreen" class="screen hidden">
+    <h1>نوّر نجومنا</h1>
+    <div id="counterText" class="counter">0 من 10</div>
+
+    <div class="sky-box" id="skyBox">
+      <svg class="heart-fill" id="heartFill" viewBox="0 0 310 270">
+        <path
+          d="M155 232 C155 232 48 162 48 92 C48 56 76 34 108 34 C131 34 147 47 155 64 C163 47 179 34 202 34 C234 34 262 56 262 92 C262 162 155 232 155 232 Z"
+          fill="rgba(185, 45, 95, 0.38)"
+          stroke="rgba(244, 190, 80, 0.55)"
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+
+    <div id="messageText" class="message">دوس على النجوم بالترتيب عشان تنوّر السما ✨</div>
+
+    <div id="questionBox" class="question-box hidden">
+      <div class="question-title">سنة 2027 لينا سوا؟</div>
+      <div class="choices">
+        <button type="button" class="choice-btn">أكيد</button>
+        <button type="button" class="choice-btn">طبعًا</button>
+      </div>
+    </div>
+
+    <div id="finalMsg" class="final-msg hidden">كل سنة وإحنا سوا ❤️</div>
+  </section>
+
+  <script>
+    const PASSWORDS = ["lola"];
+
+    const starsData = [
+      { x: 50, y: 18, text: "أول مرة اتكلمنا، ماكنتش أعرف إنك هتبقى يومي كله" },
+      { x: 68, y: 13, text: "ضحكتك بتصلّح أي يوم وحش" },
+      { x: 84, y: 24, text: "بحب إنك فاكر تفاصيلِي الصغيرة" },
+      { x: 89, y: 46, text: "حتى سكوتنا سوا حلو" },
+      { x: 76, y: 67, text: "إنت أول حد عايز أحكيله" },
+      { x: 50, y: 88, text: "معاك بحس إني في بيتي" },
+      { x: 24, y: 67, text: "خناقاتنا بتخلص، وإحنا لأ" },
+      { x: 11, y: 46, text: "لسه بفرح لما اسمك يظهر على موبايلي" },
+      { x: 16, y: 24, text: "عايز أعمل معاك ذكريات أكتر" },
+      { x: 32, y: 13, text: "ولو الزمن رجع، هختارك تاني\nمن بين كل النجوم، اخترتك إنت ❤️" }
+    ];
+
+    const lockScreen = document.getElementById("lockScreen");
+    const skyScreen = document.getElementById("skyScreen");
+    const passwordInput = document.getElementById("passwordInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorText = document.getElementById("errorText");
+    const skyBox = document.getElementById("skyBox");
+    const counterText = document.getElementById("counterText");
+    const messageText = document.getElementById("messageText");
+    const heartFill = document.getElementById("heartFill");
+    const questionBox = document.getElementById("questionBox");
+    const finalMsg = document.getElementById("finalMsg");
+
+    let litCount = 0;
+
+    function unlock() {
+      const val = passwordInput.value.trim().toLowerCase();
+      if (PASSWORDS.includes(val)) {
+        lockScreen.classList.add("hidden");
+        skyScreen.classList.remove("hidden");
+      } else {
+        errorText.textContent = "الباسورد غلط، جرّب تاني";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    starsData.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "star-btn";
+      btn.textContent = "★";
+      btn.style.left = `${item.x}%`;
+      btn.style.top = `${item.y}%`;
+      btn.setAttribute("aria-label", `نجمة ${index + 1}`);
+
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("lit")) {
+          messageText.style.whiteSpace = "pre-line";
+          messageText.textContent = item.text;
+          return;
+        }
+
+        btn.classList.add("lit");
+        litCount += 1;
+        counterText.textContent = `${litCount} من 10`;
+        messageText.style.whiteSpace = "pre-line";
+        messageText.textContent = item.text;
+
+        if (litCount === starsData.length) {
+          heartFill.classList.add("show");
+          questionBox.classList.remove("hidden");
+        }
+      });
+
+      skyBox.appendChild(btn);
+    });
+
+    document.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        questionBox.classList.add("hidden");
+        finalMsg.classList.remove("hidden");
+      });
+    });
+  </script>
+</body>
+</html>
